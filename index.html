@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="人生選擇模擬器：每一個選擇，都會帶你走向不同的人生。">
+  <title>人生・未定義 — 人生選擇模擬器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="人生未定義首頁"><span class="brand-mark">L.</span><span>人生・未定義</span></a>
+      <div class="top-actions">
+        <button class="icon-button" id="soundToggle" aria-label="切換音效" title="切換音效">♪ <span id="soundLabel">音效關閉</span></button>
+        <button class="icon-button" id="restartTop" title="重新開始">↻ <span>重新開始</span></button>
+      </div>
+    </header>
+
+    <section class="intro" id="introScreen">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LIFE SIMULATION <span class="eyebrow-line"></span></div>
+      <h1>人生，沒有<br><em>標準答案。</em></h1>
+      <p class="intro-copy">從十八歲開始，做出你的每一個選擇。<br>關於學業、工作、關係與夢想——<br>你會走出什麼樣的人生？</p>
+      <div class="intro-meta"><span>01 — 08 個人生階段</span><span>每一次選擇，都會留下痕跡</span></div>
+      <button class="primary-button" id="startButton">開始我的人生 <span>↗</span></button>
+      <div class="intro-foot">YOUR STORY · YOUR CHOICE · YOUR LIFE</div>
+    </section>
+
+    <section class="game hidden" id="gameScreen">
+      <div class="game-heading">
+        <div><div class="eyebrow left">YOUR JOURNEY</div><h2 id="chapterTitle">十八歲・新的起點</h2><p id="chapterSubtitle" class="muted">人生的第一個岔路口，正等著你。</p></div>
+        <div class="age-stamp"><span>AGE</span><strong id="ageNumber">18</strong></div>
+      </div>
+      <div class="progress-wrap"><div class="progress-label"><span id="progressText">人生旅程 01 / 08</span><span id="progressPercent">13%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+      <div class="content-grid">
+        <article class="story-card">
+          <div class="story-kicker" id="storyKicker">THE BEGINNING</div>
+          <h3 id="storyTitle">你想成為什麼樣的大人？</h3>
+          <p id="storyText" class="story-text"></p>
+          <div class="quote-line"><span>“</span><p id="storyQuote">未來不是被預測出來的，而是被選擇出來的。</p></div>
+          <div class="choices" id="choices"></div>
+          <div class="feedback hidden" id="feedback"><span class="feedback-icon">✦</span><p id="feedbackText"></p><button id="continueButton" class="text-button">繼續前進 <span>→</span></button></div>
+        </article>
+        <aside class="side-panel">
+          <div class="panel-heading"><span>人生狀態</span><span class="live-dot"></span></div>
+          <div class="profile-row"><div class="avatar" id="avatar">你</div><div><strong id="profileName">未命名的人生</strong><small id="profileAge">18 歲 · 探索中</small></div></div>
+          <div class="stat-list" id="statList"></div>
+          <div class="side-note"><span class="note-icon">✧</span><p>數值沒有絕對的好壞。它們只是記錄著，你把時間與心力放在了哪裡。</p></div>
+          <div class="log-heading">人生記事 <span id="logCount">0</span></div>
+          <ol class="life-log" id="lifeLog"><li class="empty-log">你的故事即將開始。</li></ol>
+        </aside>
+      </div>
+      <div class="game-footer"><span>人生・未定義</span><span>TAKE YOUR TIME. MAKE YOUR CHOICE.</span></div>
+    </section>
+
+    <section class="ending hidden" id="endingScreen">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE END, OR A NEW BEGINNING <span class="eyebrow-line"></span></div>
+      <div class="ending-symbol">✳</div>
+      <p class="ending-label">YOUR LIFE STORY</p>
+      <h2 id="endingTitle">這就是你的故事。</h2>
+      <p id="endingText" class="ending-copy"></p>
+      <div class="ending-stats" id="endingStats"></div>
+      <div class="ending-quote" id="endingQuote"></div>
+      <div class="ending-actions"><button class="primary-button" id="playAgain">再走一次人生 <span>↗</span></button><button class="secondary-button" id="shareResult">複製人生結局</button></div>
+      <p class="ending-foot">沒有哪一種人生是唯一正確的。謝謝你，認真走過這一段。</p>
+    </section>
+    <footer class="site-footer">© 2026 LIFE, UNDEFINED. <span>一款關於選擇的人生模擬器</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
